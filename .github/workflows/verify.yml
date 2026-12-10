@@ -1,7 +1,7 @@
 name: Verify presentation
 on:
   push:
-    branches: ['feature/sdk05-presentation', main]
+    branches: ['feature/sdk05-presentation', 'feature/final-slide-review', main]
   pull_request:
   workflow_dispatch:
 permissions:
