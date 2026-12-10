@@ -1,0 +1,8 @@
+.reference/
+node_modules/
+
+.audit/
+.env
+.env.*
+__pycache__/
+.venv/
