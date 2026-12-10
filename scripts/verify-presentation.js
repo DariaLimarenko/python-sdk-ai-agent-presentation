@@ -36,7 +36,15 @@ try {
    check(bars.map(x=>x.value).join(',')==='16.7,100,100,0,12.5,12.5,25,62.5,62.5','experiment values');
    for(const b of bars)check(Math.abs(b.ratio-b.value/100)<.015,'chart geometry '+b.value);
    const routes=await page.evaluate(()=>window.architectureRoutes.map(r=>({label:r.label,edges:r.edges.map(e=>{const p=document.querySelector('#edge-'+e.replace(/^-/,'') );return p?{from:e.startsWith('-')?p.dataset.to:p.dataset.from,to:e.startsWith('-')?p.dataset.from:p.dataset.to}:null})})));
-   check(routes.length===10,'ten architecture steps');
+   check(routes.length===12,'twelve architecture steps');
+   const graph=await page.evaluate(()=>({roles:[...document.querySelectorAll('[data-role]')].map(e=>e.dataset.role),dag:[...document.querySelectorAll('[data-dag-from]')].map(e=>e.dataset.dagFrom+'>'+e.dataset.dagTo),nodes:[...document.querySelectorAll('[data-node]')].map(e=>e.dataset.node),labels:document.querySelector('[data-architecture]').textContent}));
+   check(graph.roles.join(',')==='planner,executor,analyst,reviewer','four roles');
+   check(graph.dag.join(',')==='planner>executor,planner>analyst,executor>reviewer,analyst>reviewer,planner>reviewer','exact DEMO-02 DAG');
+   for(const node of ['legacy','retrieval','rules','checkpoint','sdk','central','sqlite'])check(graph.nodes.includes(node),'architecture node '+node);
+   check(graph.labels.includes('данные — через память'),'dependency semantics');
+   check(graph.labels.includes('только при выборе Ollama'),'optional models');
+   check(await page.locator('section[data-slide-number="5"]').textContent().then(s=>s.includes('Python 3.9+')&&s.includes('Сохранение состояния Mock (опция)')),'stack captions');
+   check(await page.locator('section[data-slide-number="6"]').textContent().then(s=>s.includes('консолидация знаний')&&s.includes('Следующий этап — SDK-04')),'roadmap captions');
    for(const r of routes){check(r.edges.every(Boolean),'existing paths '+r.label);for(let i=1;i<r.edges.length;i++)check(r.edges[i-1].to===r.edges[i].from,'continuous nodes '+r.label)}
    await page.evaluate(()=>window.deck.slide(14,0,999));await page.waitForTimeout(150);
    const qr=PNG.sync.read(await page.locator('section[data-slide-number="15"] img.qr').screenshot());
@@ -47,10 +55,16 @@ try {
  await page.goto(base,{waitUntil:'networkidle'});await page.waitForFunction(()=>window.deck?.isReady());
  await page.evaluate(()=>window.deck.slide(3,0,-1));await page.waitForTimeout(900);
  await page.evaluate(()=>window.deck.nextFragment());await page.waitForFunction(()=>JSON.parse(document.querySelector('[data-architecture]').dataset.trace||'[]').some(t=>t.kind==='end'));
- await page.waitForTimeout(800);
+ await page.waitForFunction(()=>JSON.parse(document.querySelector('[data-architecture]').dataset.trace||'[]').some(t=>t.edge==='engine-runner'&&t.kind==='end'));
  const trace=await page.evaluate(()=>JSON.parse(document.querySelector('[data-architecture]').dataset.trace||'[]'));
  check(trace.some(t=>t.edge==='input'&&t.kind==='start'),'packet begins at application');
  check(trace.some(t=>t.edge==='engine-runner'&&t.kind==='end'),'packet reaches RoleRunner');
+ // Verify the return-to-caller path, not only the first fragment.
+ await page.evaluate(()=>window.deck.slide(3,0,8));
+ await page.evaluate(()=>window.deck.nextFragment());
+ await page.waitForFunction(()=>JSON.parse(document.querySelector('[data-architecture]').dataset.trace||'[]').some(t=>t.edge==='-input'&&t.kind==='end'));
+ check(await page.locator('[data-architecture]').getAttribute('data-step')==='10','result returned on stage 10');
+ await page.evaluate(()=>window.deck.slide(3,0,0));
  await page.evaluate(()=>window.deck.prevFragment());await page.waitForTimeout(100);
  check(await page.locator('[data-architecture]').getAttribute('data-step')==='0','reverse navigation');
  await page.evaluate(()=>window.deck.slide(4));await page.waitForTimeout(100);

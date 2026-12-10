@@ -8,7 +8,9 @@
     "build": "vite build",
     "present": "vite preview --host 127.0.0.1",
     "export:pdf": "node scripts/export-pdf.js",
-    "verify": "npm run build && node scripts/verify-presentation.js"
+    "verify": "npm run build && node scripts/verify-presentation.js",
+    "build:standalone": "npm run build && node scripts/build-standalone.js",
+    "verify:standalone": "node scripts/verify-standalone.js"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.1",
