@@ -61,10 +61,14 @@ try {
  await page.goto(base,{waitUntil:'networkidle'});await page.waitForFunction(()=>window.deck?.isReady());
  await page.evaluate(()=>window.deck.slide(3,0,-1));await page.waitForTimeout(900);
  await page.evaluate(()=>window.deck.nextFragment());await page.waitForFunction(()=>JSON.parse(document.querySelector('[data-architecture]').dataset.trace||'[]').some(t=>t.kind==='end'));
- await page.waitForFunction(()=>JSON.parse(document.querySelector('[data-architecture]').dataset.trace||'[]').some(t=>t.edge==='engine-runner'&&t.kind==='end'));
+ await page.waitForFunction(()=>JSON.parse(document.querySelector('[data-architecture]').dataset.trace||'[]').some(t=>t.edge==='input'&&t.kind==='end'));
  const trace=await page.evaluate(()=>JSON.parse(document.querySelector('[data-architecture]').dataset.trace||'[]'));
  check(trace.some(t=>t.edge==='input'&&t.kind==='start'),'packet begins at application');
- check(trace.some(t=>t.edge==='engine-runner'&&t.kind==='end'),'packet reaches RoleRunner');
+ check(trace.some(t=>t.edge==='input'&&t.kind==='end'),'packet reaches WorkflowEngine');
+ await page.evaluate(()=>window.deck.slide(3,0,1));
+ await page.evaluate(()=>window.deck.nextFragment());
+ await page.waitForFunction(()=>JSON.parse(document.querySelector('[data-architecture]').dataset.trace||'[]').some(t=>t.edge==='engine-runner'&&t.kind==='end'));
+ check(await page.locator('[data-architecture]').getAttribute('data-step')==='3','RoleRunner after initial checkpoint');
  // Verify the return-to-caller path, not only the first fragment.
  await page.evaluate(()=>window.deck.slide(3,0,8));
  await page.evaluate(()=>window.deck.nextFragment());

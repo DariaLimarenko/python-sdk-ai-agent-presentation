@@ -12,12 +12,12 @@ const edges=[
  ['runner-context','runner','context','M590 301 H650'],
  ['context-retrieval','context','retrieval','M890 301 H950'],
  ['retrieval-embeddings','retrieval','embeddings','M1060 332 V365','optional'],
- ['embeddings-ollama','embeddings','ollama','M1170 396 H1365 V232','optional'],
+ ['embeddings-ollama','embeddings','ollama','M1170 396 H1510 V250 H1450 V232','optional'],
  ['retrieval-memory','retrieval','memory','M1000 332 V350 H910 V455 H890'],
  ['runner-memory','runner','memory','M470 332 V385 H625 V435 H650'],
  ['cp-memory','checkpoint','memory','M280 301 H300 V478 H650'],
- ['rules-memory','rules','memory','M590 441 H650'],
- ['rules-sdk','rules','sdk','M470 472 V572 H650'],
+ ['rules-memory','rules','memory','M590 459 H650'],
+ ['rules-sdk','rules','sdk','M570 472 V500 H610 V572 H650'],
  ['memory-sdk','memory','sdk','M770 490 V540'],
  ['sdk-mock','sdk','mock','M890 572 H950'],
  ['mock-disk','mock','sqlite','M1170 572 H1250','optional'],
@@ -56,22 +56,22 @@ const dagEdges=[
 ];
 const roundTrip=['memory-sdk','sdk-mock','-sdk-mock','-memory-sdk'];
 const architectureRoutes=[
- {label:'Задача поступает в WorkflowEngine; готовые роли используют общую логику RoleRunner.',edges:['input','engine-runner'],active:'runner',roles:['planner']},
+ {label:'Приложение передаёт задачу в WorkflowEngine — планировщик DAG.',edges:['input'],active:'engine',roles:['planner']},
  {label:'До выполнения ролей движок сохраняет контрольную точку запуска.',edges:['engine-cp','cp-memory',...roundTrip,'-cp-memory','-engine-cp'],active:'checkpoint',roles:['planner']},
- {label:'ContextBuilder запрашивает память: координата, тип, теги и ревизия проверяются до ранжирования.',edges:['runner-context','context-retrieval','retrieval-memory',...roundTrip,'-retrieval-memory','-context-retrieval','-runner-context'],active:'retrieval',roles:['planner']},
+ {label:'RoleRunner собирает контекст; при поиске записи фильтруются по координате, типу, тегам и ревизии до ранжирования.',edges:['engine-runner','runner-context','context-retrieval','retrieval-memory',...roundTrip,'-retrieval-memory','-context-retrieval','-runner-context'],active:'retrieval',roles:['planner']},
  {label:'Опционально: допустимые записи векторизуются через OllamaEmbeddingProvider; тестовый провайдер не вызывает Ollama.',edges:['context-retrieval','retrieval-embeddings','embeddings-ollama','-embeddings-ollama','-retrieval-embeddings','-context-retrieval'],active:'embeddings',roles:['planner']},
  {label:'Planner получает план через выбранную модель. Показан путь OllamaModel; MockChatModel не обращается к Ollama.',edges:['runner-chat','chat-ollama','-chat-ollama','-runner-chat'],active:'chat',roles:['planner']},
- {label:'RoleRunner валидирует результат; координатор сохраняет артефакт и контрольную точку через RunMemory.',edges:['engine-cp','cp-memory',...roundTrip,'-cp-memory','-engine-cp'],active:'checkpoint',roles:['planner']},
+ {label:'После валидации WorkflowEngine сохраняет намерение записи, пишет артефакт через RunMemory и обновляет Checkpoint. Подсвечено сохранение контрольной точки.',edges:['engine-cp','cp-memory',...roundTrip,'-cp-memory','-engine-cp'],active:'checkpoint',roles:['planner']},
  {label:'Executor и Analyst могут работать параллельно; handoff перечитывает подтверждённый план по ID и ревизии.',edges:['runner-memory',...roundTrip,'-runner-memory'],active:'memory',roles:['executor','analyst']},
- {label:'Невалидный результат не публикуется. При resume завершённые роли проверяются, допустимые незавершённые роли выполняются снова.',edges:['engine-cp','cp-memory',...roundTrip,'-cp-memory','-engine-cp'],active:'checkpoint',roles:['executor','analyst']},
+ {label:'При ошибке валидации зависимые роли блокируются. Resume проверяет сохранённые результаты и повторяет допустимые незавершённые роли.',edges:['engine-cp','cp-memory',...roundTrip,'-cp-memory','-engine-cp'],active:'checkpoint',roles:['executor','analyst']},
  {label:'Reviewer получает три проверенных входа: план, результат Executor и результат Analyst.',edges:['runner-memory',...roundTrip,'-runner-memory'],active:'memory',roles:['reviewer']},
- {label:'После проверки Reviewer координатор сохраняет результаты и возвращает EngineResult вызывающему приложению.',edges:['engine-cp','cp-memory',...roundTrip,'-cp-memory','-engine-cp','-input'],active:'demo',roles:['reviewer']},
+ {label:'После проверки Reviewer движок сохраняет артефакт через RunMemory, завершает Checkpoint и возвращает EngineResult.',edges:['engine-cp','cp-memory',...roundTrip,'-cp-memory','-engine-cp','-input'],active:'demo',roles:['reviewer']},
  {label:'Отдельная опция хранения: при --state-path Mock сохраняет ревизии и метаданные в SQLite.',edges:['mock-disk','-mock-disk'],active:'sqlite',roles:[]},
  {label:'Отдельная операция: MemoryConsolidator читает эпизоды, а подтверждённое оператором правило записывает через SDK.',edges:['demo-rules','rules-memory',...roundTrip,'-rules-memory','rules-sdk','sdk-mock','-sdk-mock','-rules-sdk','-demo-rules'],active:'rules',roles:[]}
 ];
 const architectureMarkup=`<div class="architecture architecture-v2 architecture-v3" data-architecture><svg class="architecture-v2-svg" viewBox="0 0 1530 690" role="img" aria-label="Архитектура SDK-05: DAG ролей, компоненты агентной подсистемы, клиент SDK и альтернативные хранилища">
 <defs>
- <marker id="arch-arrow-v2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="#6b7b7b"/></marker>
+ <marker id="arch-arrow-v2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="#6b7b7b"/></marker>
  <marker id="dag-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#6b7b7b"/></marker>
 </defs>
 <rect class="arch-region" x="290" y="2" width="1220" height="134" rx="14"/>
@@ -93,8 +93,8 @@ ${nodes.map(([id,x,y,w,h,t,s,c])=>`<g class="arch4-node ${c}" data-node="${id}">
 <text class="arch-annotation" x="1250" y="287">OllamaModel /</text>
 <text class="arch-annotation" x="1250" y="305">OllamaEmbeddingProvider</text>
 <text class="arch-annotation" x="1250" y="323">только при выборе Ollama</text>
-<text class="arch-annotation" x="40" y="502">Отдельная операция консолидации</text>
-<text class="arch-annotation" x="40" y="527">Сплошная — используемая связь; пунктир — условная / будущая.</text>
+<text class="arch-annotation" x="40" y="502">MemoryConsolidator — отдельная операция</text>
+<text class="arch-annotation" x="40" y="527">Сплошная — используемая; пунктир — условная / будущая.</text>
 <text class="arch-annotation" x="40" y="548">Оба движка используют RoleRunner.</text>
 <text class="arch-annotation" x="40" y="569">Результат возвращается вызывающему коду.</text>
 <circle class="moving-packet" r="8"/>
