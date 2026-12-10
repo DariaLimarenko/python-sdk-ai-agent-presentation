@@ -50,10 +50,10 @@
 | Участник | Роль | GitHub |
 | --- | --- | --- |
 | Корнеев Григорий Ильич | Team Lead, System Architect | [@gregkorneev](https://github.com/gregkorneev) |
-| Олейник Владимир Дмитриевич | Full-Stack Developer | [@Sqizeeeeee](https://github.com/Sqizeeeeee) |
+| Олейник Владимир Дмитриевич | Python SDK Developer | [@Sqizeeeeee](https://github.com/Sqizeeeeee) |
 | Шебордаев Андрей Дмитриевич | AI Agent Developer | [@tagooc](https://github.com/tagooc) |
 | Стеганцева Ксения Михайловна | QA Engineer | [@kseniyastegantseva](https://github.com/kseniyastegantseva) |
-| Лимаренко Дарья Алексеевна | Python SDK Developer | [@DariaLimarenko](https://github.com/DariaLimarenko) |
+| Лимаренко Дарья Алексеевна | Full-Stack Developer | [@DariaLimarenko](https://github.com/DariaLimarenko) |
 
 ## Результаты проекта
 

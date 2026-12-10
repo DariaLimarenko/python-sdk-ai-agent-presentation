@@ -11,7 +11,7 @@ export default [
     "academicGroup": "ИУ5-34Б",
     "github": "Sqizeeeeee",
     "avatar": "Sqizeeeeee.png",
-    "role": "Full-Stack Developer"
+    "role": "Python SDK Developer"
   },
   {
     "fullName": "Шебордаев Андрей Дмитриевич",
@@ -32,6 +32,6 @@ export default [
     "academicGroup": "ИУ5-34Б",
     "github": "DariaLimarenko",
     "avatar": "DariaLimarenko.png",
-    "role": "Python SDK Developer"
+    "role": "Full-Stack Developer"
   }
 ];
