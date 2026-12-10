@@ -80,3 +80,17 @@ section[data-slide-number="6"] .milestone{font-size:24px;line-height:1.25}
 section[data-slide-number="6"] .challenges .card strong{font-size:27px}
 section[data-slide-number="6"] .challenges .card small{font-size:22px;line-height:1.38}
 @media print{.architecture-v3 .dag-role.active-node rect{fill:#f9f9f9;stroke:#9ca8a7;stroke-width:1.5}.architecture-v3 .entry-node rect{stroke:#536e6c;stroke-width:2}}
+
+/* Review: readable legends and explicit prototype boundary. */
+.architecture-v3 .arch4-node text{font-size:20px}
+.architecture-v3 .arch4-node .arch4-sub{font-size:16px;fill:#414e4e}
+.architecture-v3 .dag-role text{font-size:20px}
+.architecture-v3 .arch-region-title{font-size:16px;fill:#3a4444}
+.architecture-v3 .arch-annotation{font-size:16px;fill:#414e4e}
+.architecture-v3 .edge-label{font-size:14px}
+.architecture-v3 .arch-step-label{font-size:23px}
+.strategy-legend{border-top:1px solid #ffffff35;margin-top:24px;padding-top:12px;color:#e3e9e8;font-size:21px;line-height:1.35}
+.strategy-legend p{margin:8px 0}
+.strategy-legend b{color:#f5f5f5}
+.final-next{font-size:23px;line-height:1.35;color:#3a4444;margin:20px 0 0}
+.final-next b{font-weight:650}
