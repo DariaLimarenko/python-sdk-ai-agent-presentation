@@ -2,7 +2,13 @@
 
 15 слайдов в оформлении Study Agent. Исходный проект: https://github.com/gregkorneev-BMSTU/python_sdk_AI-agent. Зафиксированная версия SDK: 792df8c545e25e3f8c9be85ed3c8ce62cf621be1. Старые снимки DEMO-01 и серия SDK-03B обозначены отдельно. Основные слайды дополнены DAG, resume, контекстом, консолидацией, SQLite Mock и RESEARCH-02.
 
-## Запуск
+## Запуск одним HTML-файлом
+
+Откройте `presentation.html` двойным щелчком в Chrome или Edge. В файл встроены все 15 слайдов, изображения, шрифты, стили и JavaScript. Для обычного показа не нужны Node.js, интернет и локальный сервер. Стрелки или пробел — переходы, F — полноэкранный режим, S — заметки докладчика. Живая демонстрация самого SDK запускается отдельно.
+
+Для разработчика: `npm ci`, затем `npm run build:standalone` и `npm run verify:standalone`. Сборка также формируется и проверяется GitHub Actions (артефакт `standalone-html`).
+
+## Запуск для разработки
 
 В WSL Ubuntu с Node.js 24 LTS:
 ```bash
