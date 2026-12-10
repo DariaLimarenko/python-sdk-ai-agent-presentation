@@ -8,7 +8,7 @@ permissions:
   contents: read
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -16,8 +16,9 @@ jobs:
           node-version: '24'
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
       - run: node --check src/main.js && node --check src/animations/architecture.js
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
       - run: node scripts/sync-speaker-notes.js
       - run: npm run verify
       - run: npm run export:pdf
