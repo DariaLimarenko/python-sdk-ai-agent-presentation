@@ -27,7 +27,7 @@ try {
    for(const [name,role] of [["Корнеев Григорий Ильич","Team Lead, System Architect"],["Олейник Владимир Дмитриевич","Python SDK Developer"],["Шебордаев Андрей Дмитриевич","AI Agent Developer"],["Стеганцева Ксения Михайловна","QA Engineer"],["Лимаренко Дарья Алексеевна","Full-Stack Developer"]])check(info.roles.some(r=>r.includes(name)&&r.includes('Роль: '+role)),'role assignment '+name);
    for(let i=0;i<13;i++){
      await page.evaluate(i=>{window.deck.slide(i,0,999);window.deck.layout()},i);await page.waitForTimeout(100);
-     const state=await page.evaluate(()=>{const s=window.deck.getCurrentSlide(),r=s.getBoundingClientRect();const issues=[...s.querySelectorAll('h1,h2,.team-member,.demo-callout,.chart-panel,.release-grid pre,.developer-strip,.comparison figure,.revision-card,.strategy-legend,.final-next')].filter(e=>{const b=e.getBoundingClientRect();return b.width>0&&b.height>0&&(b.left<r.left-3||b.right>r.right+3||b.top<r.top-3||b.bottom>r.bottom+3)}).map(e=>e.className||e.tagName);return{number:s.dataset.slideNumber,issues}});
+     const state=await page.evaluate(()=>{const s=window.deck.getCurrentSlide(),r=s.getBoundingClientRect();const issues=[...s.querySelectorAll('h1,h2,.team-member,.demo-callout,.chart-panel,.release-grid pre,.developer-strip,.comparison figure,.revision-card,.strategy-legend,.final')].filter(e=>{const b=e.getBoundingClientRect();return b.width>0&&b.height>0&&(b.left<r.left-3||b.right>r.right+3||b.top<r.top-3||b.bottom>r.bottom+3)}).map(e=>e.className||e.tagName);return{number:s.dataset.slideNumber,issues}});
      check(state.number===String(i+1),'slide number '+(i+1));
      check(await page.locator('.slides>section.present .page').textContent()===String(i+1).padStart(2,'0')+' / 13','page counter '+(i+1));check(!state.issues.length,'overflow slide '+(i+1)+' '+state.issues.join(','));
      const [slideBackground, canvasBackground]=await page.evaluate(()=>[
@@ -53,12 +53,13 @@ try {
    const archFont=await page.locator('.architecture-v3 .arch4-sub').first().evaluate(e=>parseFloat(getComputedStyle(e).fontSize));
    check(archFont>=16,'architecture subtitles at least 16 SVG units');
    check(await page.locator('.strategy-legend').textContent().then(s=>s.includes('без истории')&&s.includes('текстовая история')&&s.includes('типизированная память SDK')),'research strategy legend');
-   check(await page.locator('.final-next').textContent().then(s=>s.includes('SDK-04')&&s.includes('реальным метаграфовым хранилищем')),'explicit integration boundary');
    check(await page.locator('section[data-slide-number="7"]').textContent().then(s=>s.includes('если их результаты подтверждены')&&!s.includes('4 задачи:')),'resume caption clarified');
    check(await page.locator('section[data-slide-number="5"]').textContent().then(s=>s.includes('Python 3.9+')&&s.includes('Сохранение состояния Mock (опция)')),'stack captions');
    for(const r of routes){check(r.edges.every(Boolean),'existing paths '+r.label);for(let i=1;i<r.edges.length;i++)check(r.edges[i-1].to===r.edges[i].from,'continuous nodes '+r.label)}
    await page.evaluate(()=>window.deck.slide(12,0,999));await page.waitForTimeout(150);
-   const qr=PNG.sync.read(await page.locator('section[data-slide-number="13"] img.qr').screenshot());
+   const finalSlide=page.locator('section[data-slide-number="13"]');
+   check(!(await finalSlide.innerText()).includes('SDK-04'),'roadmap omitted from final slide');
+   const qr=PNG.sync.read(await finalSlide.locator('img.qr').screenshot());
    check(jsQR(Uint8ClampedArray.from(qr.data),qr.width,qr.height)?.data==='https://github.com/gregkorneev-BMSTU/python_sdk_AI-agent','QR');
    results.push({width,height,slides:13});await page.close();
  }
