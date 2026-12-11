@@ -30,6 +30,11 @@ try {
      const state=await page.evaluate(()=>{const s=window.deck.getCurrentSlide(),r=s.getBoundingClientRect();const issues=[...s.querySelectorAll('h1,h2,.team-member,.demo-callout,.chart-panel,.release-grid pre,.developer-strip,.comparison figure,.revision-card,.strategy-legend,.final-next')].filter(e=>{const b=e.getBoundingClientRect();return b.width>0&&b.height>0&&(b.left<r.left-3||b.right>r.right+3||b.top<r.top-3||b.bottom>r.bottom+3)}).map(e=>e.className||e.tagName);return{number:s.dataset.slideNumber,issues}});
      check(state.number===String(i+1),'slide number '+(i+1));
      check(await page.locator('.slides>section.present .page').textContent()===String(i+1).padStart(2,'0')+' / 13','page counter '+(i+1));check(!state.issues.length,'overflow slide '+(i+1)+' '+state.issues.join(','));
+     const [slideBackground, canvasBackground]=await page.evaluate(()=>[
+       getComputedStyle(window.deck.getCurrentSlide()).backgroundColor,
+       getComputedStyle(document.querySelector('.reveal'),'::before').backgroundColor,
+     ]);
+     check(slideBackground==='rgb(229, 230, 225)'&&canvasBackground===slideBackground,'light background on slide '+(i+1));
      await page.screenshot({path:'screenshots/'+width+'-slide-'+String(i+1).padStart(2,'0')+'.png'});
    }
    await page.evaluate(()=>window.deck.slide(10,0,999));await page.waitForTimeout(200);

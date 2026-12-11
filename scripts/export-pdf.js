@@ -12,7 +12,7 @@ try{
  const page=await browser.newPage({viewport:{width:1920,height:1080}});
  await page.goto(base+'/?print-pdf',{waitUntil:'networkidle'});await page.waitForFunction(()=>window.deck?.isReady());
  await page.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].map(i=>i.decode()));document.querySelector('.arch-step-label').textContent='SDK-05 · текущий локальный стенд';window.deck.layout()});
- await page.addStyleTag({content:'@media print{html.print-pdf .reveal .slides section{top:0!important;left:0!important;width:100%!important;height:1122px!important;padding:72px 100px!important;background:#e5e6e1!important}html.print-pdf .reveal .slides section.dark-slide{background:#1c1c1e!important}html.print-pdf .reveal .dark-slide h2{color:#f5f5f5!important}}'});
+ await page.addStyleTag({content:'@media print{html.print-pdf .reveal .slides section{top:0!important;left:0!important;width:100%!important;height:1122px!important;padding:72px 100px!important;background:#e5e6e1!important}}'});
  const out=process.env.PDF_OUTPUT||'python-sdk-ai-agent-presentation-sdk05.pdf';
  await page.pdf({path:out,width:'1920px',height:'1080px',printBackground:true,preferCSSPageSize:true,margin:{top:'0px',right:'0px',bottom:'0px',left:'0px'}});
  const pdf=await PDFDocument.load(await readFile(out));if(pdf.getPageCount()!==13)throw Error('Expected 13 pages, got '+pdf.getPageCount());

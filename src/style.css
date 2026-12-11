@@ -236,20 +236,9 @@ html,body,.reveal,.reveal .slides section{background:#e5e6e1}
 .search-interface .callout{font-size:30px}
 .search-interface .callout b{font-size:25px}
 .search-interface .workflow-note,.search-interface .footnote{font-size:28px;line-height:1.35}
-:root{--dark-slide-bg:#1c1c1e;--motion-duration:.75s;--motion-ease:cubic-bezier(.39,.575,.565,1)}
+:root{--motion-duration:.75s;--motion-ease:cubic-bezier(.39,.575,.565,1)}
 .reveal .slides section .fragment{transition:opacity var(--motion-duration) var(--motion-ease),visibility 0s}
 .screen:before{transition-duration:var(--motion-duration);transition-timing-function:var(--motion-ease)}
-.reveal .slides section.dark-slide{background:var(--dark-slide-bg)}
-.reveal:has(.dark-slide.present):before{background:var(--dark-slide-bg)}
-.dark-transition{position:fixed;inset:0;z-index:9999;background:var(--dark-slide-bg);opacity:0;visibility:hidden;pointer-events:none}
-@media print{.dark-transition{display:none}}
-.reveal .dark-slide h2{color:#f5f5f5;letter-spacing:.03em;font-kerning:none}
-.dark-slide .eyebrow,.dark-slide .eyebrow span,.dark-slide .page{color:#b5b5b5}
-.dark-slide .eyebrow{border-bottom-color:#ffffff30}
-.dark-screens{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin-top:36px}
-.dark-screens figure{margin:0;min-width:0}
-.dark-screens img{display:block;width:100%;height:auto;aspect-ratio:1914/1448;object-fit:contain;border-radius:20px}
-.dark-screens figcaption{color:#c7c7c7;font-size:24px;margin-top:12px}
 .windows-layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(350px,.75fr);align-items:center;gap:42px;margin-top:36px}
 .windows-shot{display:block;width:100%;height:auto;border-radius:16px;box-shadow:0 20px 60px #0006}
 .windows-copy{color:#c7c7c7;font-size:25px;line-height:1.45}
