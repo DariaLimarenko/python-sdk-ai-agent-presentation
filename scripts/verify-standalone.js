@@ -22,9 +22,9 @@ import assert from 'node:assert/strict';
   await page.goto(pathToFileURL(file).href);
   await page.waitForFunction(()=>window.deck?.isReady());
   const info=await page.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].map(i=>i.decode()));return {slides:document.querySelectorAll('.slides>section').length,notes:document.querySelectorAll('aside.notes').length,allInline:[...document.images].every(i=>i.src.startsWith('data:')),fonts:document.fonts.check('24px "Inter Variable"')}});
-  assert.equal(info.slides,13);assert.equal(info.notes,13);assert(info.allInline);assert(info.fonts);
+  assert.equal(info.slides,12);assert.equal(info.notes,12);assert(info.allInline);assert(info.fonts);
   for(const [name,role] of [["Корнеев Григорий Ильич","Team Lead, System Architect"],["Олейник Владимир Дмитриевич","Python SDK Developer"],["Шебордаев Андрей Дмитриевич","AI Agent Developer"],["Стеганцева Ксения Михайловна","QA Engineer"],["Лимаренко Дарья Алексеевна","Full-Stack Developer"]])assert(await page.locator('.team-info').filter({hasText:name}).textContent().then(s=>s.includes('Роль: '+role)),name+' role');
-  for(let i=0;i<13;i++){
+  for(let i=0;i<12;i++){
    await page.evaluate(i=>window.deck.slide(i,0,999),i);
    assert.equal(await page.evaluate(()=>window.deck.getCurrentSlide().dataset.slideNumber),String(i+1));
   }
@@ -42,5 +42,5 @@ import assert from 'node:assert/strict';
   assert(popup.url().startsWith('about:'));
   await popup.close();
   assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
-  console.log('PASS standalone file:// offline: 13 slides, embedded images/fonts, architecture fragments, speaker window, zero HTTP requests.');
+  console.log('PASS standalone file:// offline: 12 slides, embedded images/fonts, architecture fragments, speaker window, zero HTTP requests.');
  } finally {await browser?.close();await rm(dir,{recursive:true,force:true})}

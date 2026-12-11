@@ -15,6 +15,6 @@ try{
  await page.addStyleTag({content:'@media print{html.print-pdf .reveal .slides section{top:0!important;left:0!important;width:100%!important;height:1122px!important;padding:72px 100px!important;background:#e5e6e1!important}}'});
  const out=process.env.PDF_OUTPUT||'python-sdk-ai-agent-presentation-sdk05.pdf';
  await page.pdf({path:out,width:'1920px',height:'1080px',printBackground:true,preferCSSPageSize:true,margin:{top:'0px',right:'0px',bottom:'0px',left:'0px'}});
- const pdf=await PDFDocument.load(await readFile(out));if(pdf.getPageCount()!==13)throw Error('Expected 13 pages, got '+pdf.getPageCount());
+ const pdf=await PDFDocument.load(await readFile(out));if(pdf.getPageCount()!==12)throw Error('Expected 12 pages, got '+pdf.getPageCount());
  console.log('PDF: '+pdf.getPageCount()+' pages');
 }finally{await browser?.close();server?.kill()}
